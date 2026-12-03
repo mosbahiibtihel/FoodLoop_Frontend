@@ -1,0 +1,412 @@
+<ng-container *ngIf="analytics$ | async as data">
+  <header
+    class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#173c32] via-forest to-[#315f4c] p-7 text-white shadow-xl md:p-10"
+  >
+    <div
+      class="absolute -right-10 -top-16 h-64 w-64 rounded-full border-[35px] border-white/5"
+    ></div>
+    <div
+      class="absolute bottom-0 right-48 h-24 w-24 rounded-full bg-harvest/10 blur-2xl"
+    ></div>
+    <div class="relative flex flex-wrap items-end justify-between gap-5">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[.22em] text-harvest">
+          FoodLoop Intelligence Center
+        </p>
+        <h1 class="mt-3 text-3xl font-black tracking-tight md:text-5xl">
+          L’impact, en action.
+        </h1>
+        <p class="mt-3 max-w-2xl text-white/75">
+          Les indicateurs de récupération et les alertes opérationnelles
+          calculés depuis JSON Server.
+        </p>
+        <p class="mt-4 text-xs text-white/50">
+          Actualisé {{ data.updatedAt | date: "medium" }}
+        </p>
+      </div>
+      <a
+        *ngIf="(user$ | async)?.role === 'admin'"
+        routerLink="/demo-center"
+        class="rounded-xl bg-harvest px-5 py-3 font-bold text-forest shadow-lg transition hover:-translate-y-0.5"
+        >Lancer une simulation →</a
+      >
+    </div>
+  </header>
+
+  <section class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <article
+      class="group rounded-2xl border border-forest/5 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+    >
+      <div class="flex items-start justify-between">
+        <span class="text-sm font-semibold text-slate-500"
+          >Portions sauvées</span
+        ><span
+          class="grid h-11 w-11 place-items-center rounded-2xl bg-leaf/10 text-xl"
+          >🥗</span
+        >
+      </div>
+      <p class="mt-4 text-4xl font-black tracking-tight text-forest">
+        {{ data.portionsSaved | number }}
+      </p>
+      <p class="mt-1 text-xs text-slate-500">collectes terminées</p>
+      <div class="mt-4 h-1.5 rounded-full bg-cream">
+        <div class="h-full w-4/5 rounded-full bg-leaf"></div>
+      </div>
+    </article>
+    <article
+      class="group rounded-2xl border border-forest/5 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+    >
+      <div class="flex items-start justify-between">
+        <span class="text-sm font-semibold text-slate-500"
+          >Économies locales</span
+        ><span
+          class="grid h-11 w-11 place-items-center rounded-2xl bg-harvest/20 text-xl"
+          >↗</span
+        >
+      </div>
+      <p class="mt-4 text-4xl font-black tracking-tight text-forest">
+        {{ data.savingsTnd | number: "1.0-0" }} <span class="text-xl">DT</span>
+      </p>
+      <p class="mt-1 text-xs text-slate-500">prix initial moins prix réduit</p>
+      <div class="mt-4 h-1.5 rounded-full bg-cream">
+        <div class="h-full w-3/5 rounded-full bg-harvest"></div>
+      </div>
+    </article>
+    <article
+      class="group rounded-2xl border border-forest/5 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+    >
+      <div class="flex items-start justify-between">
+        <span class="text-sm font-semibold text-slate-500"
+          >Commerçants actifs</span
+        ><span
+          class="grid h-11 w-11 place-items-center rounded-2xl bg-sky-100 text-xl"
+          >⌂</span
+        >
+      </div>
+      <p class="mt-4 text-4xl font-black tracking-tight text-forest">
+        {{ data.activeMerchants | number }}
+      </p>
+      <p class="mt-1 text-xs text-slate-500">avec surplus encore disponible</p>
+      <div class="mt-4 h-1.5 rounded-full bg-cream">
+        <div class="h-full w-3/4 rounded-full bg-sky-500"></div>
+      </div>
+    </article>
+    <article
+      class="group rounded-2xl border border-forest/5 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+    >
+      <div class="flex items-start justify-between">
+        <span class="text-sm font-semibold text-slate-500"
+          >Associations actives</span
+        ><span
+          class="grid h-11 w-11 place-items-center rounded-2xl bg-violet-100 text-xl"
+          >♡</span
+        >
+      </div>
+      <p class="mt-4 text-4xl font-black tracking-tight text-forest">
+        {{ data.activeAssociations | number }}
+      </p>
+      <p class="mt-1 text-xs text-slate-500">
+        collecte au cours des 90 derniers jours
+      </p>
+      <div class="mt-4 h-1.5 rounded-full bg-cream">
+        <div class="h-full w-2/3 rounded-full bg-violet-500"></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="mt-6 grid gap-5 xl:grid-cols-[1.15fr_.85fr]">
+    <article
+      class="overflow-hidden rounded-3xl border border-indigo-100 bg-gradient-to-br from-[#f5f4ff] via-white to-[#edf7f3] p-6 shadow-sm md:p-8"
+    >
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p
+            class="text-xs font-black uppercase tracking-[.18em] text-indigo-700"
+          >
+            ✦ FoodLoop AI · Impact Analyst
+          </p>
+          <h2 class="mt-2 text-2xl font-extrabold text-slate-900">
+            Transformer les chiffres en décisions
+          </h2>
+          <p class="mt-1 max-w-xl text-sm text-slate-600">
+            Analyse les tendances, offres urgentes et écarts de demande avec des
+            éléments vérifiables.
+          </p>
+        </div>
+        <button
+          class="rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-indigo-800 disabled:opacity-50"
+          type="button"
+          (click)="runAiAnalysis(data)"
+          [disabled]="aiLoading()"
+        >
+          {{ aiLoading() ? "Analyse en cours…" : "Analyser les données ✦" }}
+        </button>
+      </div>
+      <div
+        *ngIf="aiText()"
+        class="mt-5 rounded-2xl border border-indigo-100 bg-white/90 p-5"
+      >
+        <p class="text-xs font-bold uppercase text-indigo-600">
+          Analyse générée · {{ aiModel() }}
+        </p>
+        <p class="mt-2 whitespace-pre-line leading-relaxed text-slate-700">
+          {{ aiText() }}
+        </p>
+      </div>
+      <div
+        *ngIf="aiError()"
+        class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"
+      >
+        <strong>L’analyse IA n’a pas abouti.</strong> {{ aiError() }}
+        <p class="mt-1 text-xs">
+          Le Copilot métier à règles explicables reste disponible ci-dessous. Si
+          le problème persiste, vérifiez la configuration et les limites du
+          fournisseur IA.
+        </p>
+      </div>
+      <div
+        *ngIf="!aiText() && !aiError()"
+        class="mt-5 grid gap-3 sm:grid-cols-3"
+      >
+        <div class="rounded-xl bg-white/80 p-3">
+          <p class="text-xs text-slate-500">Tendance mensuelle</p>
+          <p class="mt-1 font-bold">
+            {{
+              data.monthly.changePercent === null
+                ? "En collecte"
+                : (data.monthly.changePercent >= 0 ? "+" : "") +
+                  data.monthly.changePercent +
+                  "%"
+            }}
+          </p>
+        </div>
+        <div class="rounded-xl bg-white/80 p-3">
+          <p class="text-xs text-slate-500">Catégorie en tête</p>
+          <p class="mt-1 truncate font-bold">
+            {{
+              data.categories.length
+                ? data.categories[0].label
+                : "Données en attente"
+            }}
+          </p>
+        </div>
+        <div class="rounded-xl bg-white/80 p-3">
+          <p class="text-xs text-slate-500">Alertes à traiter</p>
+          <p class="mt-1 font-bold">{{ data.insights.length }}</p>
+        </div>
+      </div>
+    </article>
+    <article class="rounded-3xl bg-[#18382f] p-6 text-white shadow-lg md:p-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-harvest">
+            Rescue Copilot
+          </p>
+          <h2 class="mt-2 text-2xl font-extrabold">À traiter maintenant</h2>
+        </div>
+        <span class="rounded-full bg-white/10 px-3 py-1 text-sm font-bold"
+          >{{ data.insights.length }} signal(aux)</span
+        >
+      </div>
+      <div *ngIf="data.insights.length; else allClear" class="mt-5 space-y-3">
+        <article
+          *ngFor="let insight of data.insights.slice(0, 3)"
+          class="rounded-2xl border border-white/10 bg-white/[.07] p-4"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span
+                class="text-[10px] font-black uppercase tracking-widest"
+                [class.text-rose-300]="insight.severity === 'critical'"
+                [class.text-amber-300]="insight.severity === 'warning'"
+                >{{ severityLabel(insight) }}</span
+              >
+              <h3 class="mt-1 font-bold">{{ insight.title }}</h3>
+            </div>
+            <span
+              *ngIf="insight.city"
+              class="shrink-0 rounded-full bg-white/10 px-2 py-1 text-xs"
+              >{{ insight.city }}</span
+            >
+          </div>
+          <p class="mt-2 text-sm text-white/65">{{ insight.description }}</p>
+          <p class="mt-3 rounded-lg bg-black/15 p-3 text-sm">
+            <strong class="text-harvest">Action : </strong
+            >{{ insight.recommendation }}
+          </p>
+          <button
+            *ngIf="
+              insight.recipientIds.length && (user$ | async)?.role === 'admin'
+            "
+            class="mt-3 text-xs font-bold text-harvest underline"
+            type="button"
+            (click)="sendPriority(insight)"
+          >
+            Notifier {{ insight.recipientIds.length }} association(s)
+          </button>
+        </article>
+      </div>
+      <ng-template #allClear
+        ><p class="mt-5 rounded-xl bg-white/10 p-4 text-sm text-white/75">
+          Aucune alerte critique sur les offres disponibles. Les indicateurs
+          sont recalculés à partir des annonces et réservations.
+        </p></ng-template
+      >
+    </article>
+  </section>
+
+  <section class="mt-6 grid gap-5 lg:grid-cols-3">
+    <article class="rounded-3xl bg-white p-6 shadow-sm lg:col-span-2">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="eyebrow">Rythme de récupération</p>
+          <h2 class="mt-1 text-xl font-extrabold">Ce mois et le précédent</h2>
+        </div>
+        <span class="rounded-full bg-cream px-3 py-1 text-xs font-bold">{{
+          data.monthly.label
+        }}</span>
+      </div>
+      <div class="mt-7 grid grid-cols-2 gap-6">
+        <div>
+          <div class="flex items-end justify-between">
+            <span class="text-sm text-slate-500">{{
+              data.monthly.previousLabel
+            }}</span
+            ><strong class="text-2xl">{{
+              data.monthly.previousPortions
+            }}</strong>
+          </div>
+          <div class="mt-2 h-3 overflow-hidden rounded-full bg-slate-100">
+            <div
+              class="h-full rounded-full bg-slate-300"
+              [style.width.%]="
+                barWidth(
+                  data.monthly.previousPortions,
+                  data.monthly.portions,
+                  data.monthly.previousPortions
+                )
+              "
+            ></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-end justify-between">
+            <span class="text-sm text-slate-500">{{ data.monthly.label }}</span
+            ><strong class="text-2xl text-leaf">{{
+              data.monthly.portions
+            }}</strong>
+          </div>
+          <div class="mt-2 h-3 overflow-hidden rounded-full bg-slate-100">
+            <div
+              class="h-full rounded-full bg-gradient-to-r from-leaf to-emerald-400"
+              [style.width.%]="
+                barWidth(
+                  data.monthly.portions,
+                  data.monthly.portions,
+                  data.monthly.previousPortions
+                )
+              "
+            ></div>
+          </div>
+        </div>
+      </div>
+      <p
+        class="mt-4 text-sm font-semibold text-slate-600"
+        *ngIf="data.monthly.changePercent !== null"
+      >
+        {{ data.monthly.changePercent >= 0 ? "↗" : "↘" }}
+        {{ data.monthly.changePercent }}% de portions sauvées par rapport au
+        mois précédent.
+      </p>
+      <p
+        class="mt-4 text-sm text-slate-500"
+        *ngIf="data.monthly.changePercent === null"
+      >
+        La comparaison apparaîtra après une collecte terminée dans le mois
+        précédent.
+      </p>
+    </article>
+    <article class="rounded-3xl bg-white p-6 shadow-sm">
+      <p class="eyebrow">Transactions terminées</p>
+      <h2 class="mt-1 text-xl font-extrabold">Collectes réussies</h2>
+      <p class="mt-5 text-5xl font-black text-forest">
+        {{ data.completedReservations }}
+      </p>
+      <p class="mt-1 text-sm text-slate-500">
+        réservations confirmées et récupérées
+      </p>
+      <a routerLink="/reservations" class="mt-7 inline-flex font-bold text-leaf"
+        >Suivre les réservations →</a
+      >
+    </article>
+  </section>
+
+  <section class="mt-6 grid gap-5 lg:grid-cols-3">
+    <article class="rounded-3xl bg-white p-6 shadow-sm">
+      <p class="eyebrow">Géographie</p>
+      <h2 class="mt-1 text-lg font-extrabold">Impact par ville</h2>
+      <div *ngFor="let row of data.cities.slice(0, 5)" class="mt-4">
+        <div class="flex justify-between text-sm">
+          <span>{{ row.label }}</span
+          ><strong>{{ row.portions }}</strong>
+        </div>
+        <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-cream">
+          <div
+            class="h-full rounded-full bg-leaf"
+            [style.width.%]="barWidth(row.portions, maxValue(data.cities))"
+          ></div>
+        </div>
+      </div>
+      <p *ngIf="!data.cities.length" class="mt-4 text-sm text-slate-500">
+        Aucune donnée de collecte pour le moment.
+      </p>
+    </article>
+    <article class="rounded-3xl bg-white p-6 shadow-sm">
+      <p class="eyebrow">Produits</p>
+      <h2 class="mt-1 text-lg font-extrabold">Catégories récupérées</h2>
+      <div *ngFor="let row of data.categories.slice(0, 5)" class="mt-4">
+        <div class="flex justify-between text-sm">
+          <span>{{ row.label }}</span
+          ><strong>{{ row.portions }}</strong>
+        </div>
+        <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-cream">
+          <div
+            class="h-full rounded-full bg-harvest"
+            [style.width.%]="barWidth(row.portions, maxValue(data.categories))"
+          ></div>
+        </div>
+      </div>
+      <p *ngIf="!data.categories.length" class="mt-4 text-sm text-slate-500">
+        Aucune donnée de collecte pour le moment.
+      </p>
+    </article>
+    <article class="rounded-3xl bg-white p-6 shadow-sm">
+      <p class="eyebrow">Partenaires</p>
+      <h2 class="mt-1 text-lg font-extrabold">Top commerçants</h2>
+      <div
+        *ngFor="let row of data.merchants.slice(0, 5); let index = index"
+        class="mt-4 flex items-center gap-3"
+      >
+        <span
+          class="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-cream text-xs font-black"
+          >{{ index + 1 }}</span
+        >
+        <div class="min-w-0 flex-1">
+          <div class="flex justify-between gap-2 text-sm">
+            <span class="truncate">{{ row.label }}</span
+            ><strong>{{ row.portions }}</strong>
+          </div>
+          <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-cream">
+            <div
+              class="h-full rounded-full bg-forest"
+              [style.width.%]="barWidth(row.portions, maxValue(data.merchants))"
+            ></div>
+          </div>
+        </div>
+      </div>
+      <p *ngIf="!data.merchants.length" class="mt-4 text-sm text-slate-500">
+        Aucune donnée de collecte pour le moment.
+      </p>
+    </article>
+  </section>
+</ng-container>

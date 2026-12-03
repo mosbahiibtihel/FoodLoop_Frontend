@@ -1,0 +1,168 @@
+<ng-container *ngIf="listing$ | async as listing; else missing">
+  <a routerLink="/listings" class="text-sm font-bold text-leaf"
+    >← Retour aux annonces</a
+  >
+  <article class="panel mx-auto mt-4 max-w-4xl overflow-hidden p-0">
+    <img
+      [src]="
+        listing.imageUrl ||
+        'https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200'
+      "
+      [alt]="listing.title"
+      class="h-64 w-full object-cover md:h-96"
+    />
+    <div class="p-6 md:p-8">
+      <p class="eyebrow">{{ listing.category }} · {{ listing.merchantName }}</p>
+      <h1 class="mt-2 text-3xl font-extrabold">{{ listing.title }}</h1>
+      <p class="mt-4 leading-relaxed text-slate-600">
+        {{ listing.description }}
+      </p>
+      <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl bg-cream p-4">
+          <dt class="text-xs uppercase text-slate-500">Retrait</dt>
+          <dd class="mt-1 font-semibold">{{ listing.location }}</dd>
+          <dd class="text-sm">
+            {{ listing.pickupStartTime }} – {{ listing.pickupEndTime }}
+          </dd>
+        </div>
+        <div class="rounded-xl bg-cream p-4">
+          <dt class="text-xs uppercase text-slate-500">Prix réduit · stock</dt>
+          <dd class="mt-1 text-xl font-bold">
+            {{ listing.priceReduced | currency: "TND" : "DT " : "1.2-2" }}
+          </dd>
+          <dd class="text-sm">{{ listing.availableQuantity }} disponible(s)</dd>
+        </div>
+      </dl>
+      <section
+        *ngIf="listing.availableQuantity > 0 && !isExpired(listing)"
+        class="mt-8 rounded-2xl bg-cream p-5 md:p-6"
+      >
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p class="eyebrow">Commande / réservation</p>
+            <h2 class="mt-1 text-xl font-extrabold">Réservez votre panier</h2>
+            <p class="mt-1 text-sm text-slate-600">
+              Le paiement se fait au retrait auprès du commerçant.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white px-4 py-3 text-right">
+            <p class="text-xs text-slate-500">Total estimé</p>
+            <p class="text-2xl font-black text-forest">
+              {{ totalPrice(listing) | currency: "TND" : "DT " : "1.2-2" }}
+            </p>
+          </div>
+        </div>
+        <form
+          [formGroup]="form"
+          (ngSubmit)="reserve(listing)"
+          class="mt-5 grid gap-4 sm:grid-cols-2"
+          novalidate
+        >
+          <label class="text-sm font-semibold"
+            >Nom au retrait<input
+              class="field mt-1"
+              formControlName="pickupName"
+              autocomplete="name"
+              placeholder="Nom complet"
+            /><span
+              *ngIf="
+                form.controls.pickupName.touched &&
+                form.controls.pickupName.invalid
+              "
+              class="mt-1 block text-xs text-coral"
+              >Saisissez au moins deux caractères.</span
+            ></label
+          >
+          <label class="text-sm font-semibold"
+            >Téléphone<input
+              class="field mt-1"
+              formControlName="pickupPhone"
+              type="tel"
+              autocomplete="tel"
+              placeholder="20 123 456"
+            /><span
+              *ngIf="
+                form.controls.pickupPhone.touched &&
+                form.controls.pickupPhone.invalid
+              "
+              class="mt-1 block text-xs text-coral"
+              >Saisissez un numéro valide.</span
+            ></label
+          >
+          <label class="text-sm font-semibold"
+            >Quantité<input
+              class="field mt-1"
+              type="number"
+              formControlName="quantity"
+              min="1"
+              step="1"
+              [max]="listing.availableQuantity"
+            /><span class="mt-1 block text-xs text-slate-500"
+              >De 1 à {{ listing.availableQuantity }} portions</span
+            ><span
+              *ngIf="
+                form.controls.quantity.touched && form.controls.quantity.invalid
+              "
+              class="mt-1 block text-xs text-coral"
+              >La quantité doit être entière et respecter le stock.</span
+            ></label
+          >
+          <label class="text-sm font-semibold"
+            >Heure souhaitée<input
+              class="field mt-1"
+              type="time"
+              formControlName="pickupTime"
+              [min]="listing.pickupStartTime"
+              [max]="listing.pickupEndTime"
+            /><span class="mt-1 block text-xs text-slate-500"
+              >Retrait de {{ listing.pickupStartTime }} à
+              {{ listing.pickupEndTime }}</span
+            ><span
+              *ngIf="
+                form.controls.pickupTime.touched &&
+                form.controls.pickupTime.invalid
+              "
+              class="mt-1 block text-xs text-coral"
+              >Choisissez une heure de retrait.</span
+            ></label
+          >
+          <p
+            *ngIf="!canReserve() && userRole()"
+            class="rounded-xl bg-white p-3 text-sm text-slate-600 sm:col-span-2"
+          >
+            Seuls les comptes citoyen et association peuvent réserver.
+          </p>
+          <a
+            *ngIf="!userRole()"
+            [routerLink]="['/login']"
+            [queryParams]="{ returnUrl: '/listings/' + listing.id }"
+            class="btn-secondary justify-center sm:col-span-2"
+            >Se connecter pour continuer</a
+          >
+          <button
+            *ngIf="canReserve()"
+            class="btn-primary justify-center sm:col-span-2"
+            type="submit"
+            [disabled]="form.invalid || submitting"
+          >
+            {{ submitting ? "Enregistrement…" : "Confirmer ma réservation" }}
+          </button>
+        </form>
+      </section>
+      <p
+        *ngIf="listing.availableQuantity < 1 || isExpired(listing)"
+        class="mt-6 rounded-xl bg-slate-100 p-4 text-slate-600"
+      >
+        Cette annonce n’est plus disponible.
+      </p>
+    </div>
+  </article>
+</ng-container>
+<ng-template #missing
+  ><div class="panel mx-auto max-w-xl text-center">
+    <h1 class="text-2xl font-bold">Annonce introuvable</h1>
+    <a routerLink="/listings" class="btn-primary mt-5 inline-block"
+      >Voir les annonces</a
+    >
+  </div></ng-template
+>

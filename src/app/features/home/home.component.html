@@ -1,0 +1,106 @@
+<main>
+  <section
+    class="relative overflow-hidden rounded-3xl bg-forest px-8 py-14 text-white md:px-14"
+  >
+    <div class="max-w-2xl">
+      <span class="rounded-full bg-white/10 px-3 py-1 text-sm"
+        >Save Food. Share Good.</span
+      >
+      <h1 class="mt-5 text-4xl font-extrabold leading-tight md:text-6xl">
+        Chaque surplus mérite une seconde chance.
+      </h1>
+      <p class="mt-5 max-w-xl text-lg text-white/80">
+        Découvrez les paniers disponibles près de vous et participez à une
+        consommation plus responsable.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          routerLink="/listings"
+          class="rounded-xl bg-harvest px-5 py-3 font-bold text-forest"
+          >Découvrir les annonces</a
+        ><a
+          routerLink="/login"
+          class="rounded-xl border border-white/30 px-5 py-3 font-semibold"
+          >Rejoindre FoodLoop</a
+        >
+      </div>
+      <p
+        *appRoleVisible="'merchant'"
+        class="mt-5 text-sm font-semibold text-white/90"
+      >
+        Votre espace commerçant est prêt : publiez vos surplus depuis les
+        annonces.
+      </p>
+    </div>
+    <div
+      class="absolute -bottom-24 -right-10 hidden h-72 w-72 rounded-full border-[35px] border-white/10 md:block"
+    ></div>
+  </section>
+  <section class="mt-10">
+    <div class="mb-5 flex items-end justify-between">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-leaf">
+          À découvrir
+        </p>
+        <h2 class="mt-1 text-2xl font-bold">Les paniers du moment</h2>
+      </div>
+      <a routerLink="/listings" class="font-semibold text-leaf">Tout voir →</a>
+    </div>
+    <div class="grid gap-5 md:grid-cols-3">
+      <article
+        *ngFor="let item of (listings$ | async)?.slice(0, 3)"
+        class="overflow-hidden rounded-2xl border border-forest/10 bg-white shadow-sm"
+      >
+        <img
+          [src]="item.imageUrl"
+          [alt]="item.title"
+          class="h-44 w-full object-cover"
+        />
+        <div class="p-4">
+          <p class="text-xs font-bold uppercase text-leaf">
+            {{ item.category }}
+          </p>
+          <h3 class="mt-1 text-lg font-bold">{{ item.title }}</h3>
+          <p class="mt-1 text-sm text-slate-500">{{ item.location }}</p>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="font-extrabold">{{
+              item.priceReduced | currency: "TND" : "د.ت " : "1.2-2"
+            }}</span
+            ><a routerLink="/listings" class="text-sm font-bold text-leaf"
+              >Voir →</a
+            >
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <div class="mt-6">
+    <a routerLink="/restaurants" class="btn-secondary"
+      >Explorer les 100 restaurants →</a
+    >
+    <a routerLink="/map" class="btn-secondary ml-2"
+      >Voir la carte des surplus →</a
+    >
+  </div>
+  <section class="mt-10 grid gap-4 md:grid-cols-3">
+    <app-card
+      ><h3 card-header class="font-bold">01 · Découvrez</h3>
+      <p class="text-sm text-slate-600">Parcourez les surplus disponibles.</p>
+      <a card-footer routerLink="/listings" class="text-sm font-bold text-leaf"
+        >Voir les annonces →</a
+      ></app-card
+    ><app-card
+      ><h3 card-header class="font-bold">02 · Réservez</h3>
+      <p class="text-sm text-slate-600">Choisissez la quantité souhaitée.</p>
+      <a card-footer routerLink="/listings" class="text-sm font-bold text-leaf"
+        >Réserver →</a
+      ></app-card
+    ><app-card
+      ><h3 card-header class="font-bold">03 · Récupérez</h3>
+      <p class="text-sm text-slate-600">Rendez-vous au commerce indiqué.</p>
+      <a card-footer routerLink="/login" class="text-sm font-bold text-leaf"
+        >Commencer →</a
+      ></app-card
+    >
+  </section>
+</main>

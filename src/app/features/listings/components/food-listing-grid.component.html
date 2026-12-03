@@ -1,0 +1,17 @@
+<div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+  <app-food-listing-card
+    *ngFor="let listing of listings"
+    [listing]="listing"
+    [canManage]="canManage"
+    (reserve)="reserve.emit($event)"
+    (details)="details.emit($event)"
+    (edit)="edit.emit($event)"
+    (remove)="remove.emit($event)"
+  />
+</div>
+<p
+  *ngIf="!listings.length"
+  class="rounded-2xl bg-white p-10 text-center text-slate-500"
+>
+  Aucune annonce ne correspond à votre recherche.
+</p>

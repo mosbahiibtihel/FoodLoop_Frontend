@@ -1,0 +1,141 @@
+<a routerLink="/restaurants" class="text-sm font-bold text-leaf"
+  >← Tous les restaurants</a
+>
+<ng-container *ngIf="view$ | async as view">
+  <ng-container *ngIf="view.restaurant as restaurant; else missing">
+    <article class="mt-4 overflow-hidden rounded-3xl bg-white shadow-lg">
+      <div class="relative">
+        <img
+          [src]="restaurant.imageUrl"
+          [alt]="restaurant.name"
+          class="h-60 w-full object-cover md:h-80"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent"
+        ></div>
+        <div class="absolute bottom-0 p-6 text-white md:p-9">
+          <p class="text-xs font-bold uppercase tracking-widest text-harvest">
+            {{ restaurant.category }} · {{ restaurant.city }}
+          </p>
+          <h1 class="mt-2 text-3xl font-black md:text-5xl">
+            {{ restaurant.name }}
+          </h1>
+          <p class="mt-2">
+            ★ {{ restaurant.rating }} · {{ restaurant.reviewCount }} avis
+          </p>
+        </div>
+      </div>
+      <div class="grid gap-8 p-6 md:grid-cols-[.8fr_1.2fr] md:p-9">
+        <section>
+          <h2 class="text-xl font-extrabold">Le restaurant</h2>
+          <p class="mt-3 leading-relaxed text-slate-600">
+            {{ restaurant.description }}
+          </p>
+          <dl class="mt-5 space-y-3 text-sm">
+            <div>
+              <dt class="font-bold">Adresse</dt>
+              <dd class="text-slate-600">
+                {{ restaurant.address }}, {{ restaurant.city }}
+              </dd>
+            </div>
+            <div>
+              <dt class="font-bold">Téléphone</dt>
+              <dd class="text-slate-600">{{ restaurant.phone }}</dd>
+            </div>
+            <div *ngIf="restaurant.latitude && restaurant.longitude">
+              <dt class="font-bold">Position sur la carte</dt>
+              <dd class="text-slate-600">
+                {{ restaurant.latitude | number: "1.4-6" }},
+                {{ restaurant.longitude | number: "1.4-6" }} ·
+                {{
+                  restaurant.coordinateAccuracy === "exact"
+                    ? "GPS renseigné"
+                    : "estimation du centre-ville"
+                }}
+              </dd>
+            </div>
+          </dl>
+          <a routerLink="/map" class="btn-secondary mt-5 inline-flex"
+            >Voir la carte</a
+          >
+        </section>
+        <section>
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <p class="eyebrow">Offres de ce commerce</p>
+              <h2 class="mt-1 text-2xl font-extrabold">
+                {{ view.offers.length }} surplus disponible(s)
+              </h2>
+            </div>
+            <span
+              class="rounded-full bg-leaf/10 px-3 py-1 text-sm font-bold text-leaf"
+              >Mise à jour en direct</span
+            >
+          </div>
+          <div
+            *ngIf="view.offers.length; else noOffers"
+            class="mt-5 grid gap-4 sm:grid-cols-2"
+          >
+            <article
+              *ngFor="let offer of view.offers"
+              class="overflow-hidden rounded-2xl border border-forest/10"
+            >
+              <img
+                [src]="offer.imageUrl || restaurant.imageUrl"
+                [alt]="offer.title"
+                class="h-36 w-full object-cover"
+              />
+              <div class="p-4">
+                <p class="text-xs font-bold uppercase text-leaf">
+                  {{ offer.category }}
+                </p>
+                <h3 class="mt-1 text-lg font-bold">{{ offer.title }}</h3>
+                <p class="mt-1 line-clamp-2 text-sm text-slate-500">
+                  {{ offer.description }}
+                </p>
+                <div class="mt-4 flex items-center justify-between">
+                  <strong class="text-xl">{{
+                    offer.priceReduced | currency: "TND" : "DT " : "1.2-2"
+                  }}</strong
+                  ><span class="text-sm text-slate-500"
+                    >{{ offer.availableQuantity }} portions</span
+                  >
+                </div>
+                <p class="mt-2 text-xs text-slate-400">
+                  Jusqu’au {{ offer.expiryDate | date: "short" }}
+                </p>
+                <a
+                  [routerLink]="['/listings', offer.id]"
+                  class="btn-primary mt-4 flex justify-center"
+                  >Détails du produit et commander</a
+                >
+              </div>
+            </article>
+          </div>
+          <ng-template #noOffers
+            ><div class="mt-5 rounded-2xl bg-cream p-6">
+              <h3 class="font-bold">Aucun surplus disponible pour le moment</h3>
+              <p class="mt-1 text-sm text-slate-600">
+                Les offres expirées ou sans stock sont masquées. Revenez plus
+                tard pour voir les nouveautés de {{ restaurant.name }}.
+              </p>
+              <a
+                routerLink="/listings"
+                class="mt-3 inline-flex font-bold text-leaf"
+                >Explorer toutes les offres →</a
+              >
+            </div></ng-template
+          >
+        </section>
+      </div>
+    </article>
+  </ng-container>
+  <ng-template #missing
+    ><section class="panel mt-5">
+      <h1 class="text-2xl font-bold">Restaurant introuvable</h1>
+      <a routerLink="/restaurants" class="btn-primary mt-4 inline-flex"
+        >Retour aux restaurants</a
+      >
+    </section></ng-template
+  >
+</ng-container>

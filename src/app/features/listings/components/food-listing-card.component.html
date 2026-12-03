@@ -1,0 +1,47 @@
+<article class="card overflow-hidden">
+  <img
+    [ngStyle]="{ objectPosition: 'center' }"
+    [src]="
+      listing.imageUrl ||
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?w=900'
+    "
+    [alt]="listing.title"
+    class="h-44 w-full object-cover"
+  />
+  <div class="space-y-3 p-5" [appHighlightExpiry]="listing.expiryDate">
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wide text-leaf">
+          {{ listing.category | uppercase }}
+        </p>
+        <h3 class="mt-1 text-lg font-bold">{{ listing.title }}</h3>
+        <p class="text-sm text-slate-500">
+          {{ listing.merchantName }} · {{ listing.location }}
+        </p>
+      </div>
+      <app-listing-status-badge [status]="listing.status" />
+    </div>
+    <p class="text-sm text-slate-600">{{ listing.description }}</p>
+    <div class="flex items-end justify-between">
+      <div>
+        <strong class="text-xl text-forest">{{
+          listing.priceReduced | currency: "TND" : " د.ت "
+        }}</strong
+        ><del class="ml-2 text-sm text-slate-400">{{
+          listing.priceOriginal | currency: "TND" : " د.ت "
+        }}</del>
+      </div>
+      <span class="text-sm"
+        >{{ listing.availableQuantity | number: "1.0-0" }} disponible(s)</span
+      >
+    </div>
+    <app-listing-actions
+      [listing]="listing"
+      [canManage]="canManage"
+      (reserve)="reserve.emit($event)"
+      (details)="details.emit($event)"
+      (edit)="edit.emit($event)"
+      (remove)="remove.emit($event)"
+    />
+  </div>
+</article>

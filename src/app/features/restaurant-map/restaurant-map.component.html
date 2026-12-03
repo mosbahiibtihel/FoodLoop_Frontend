@@ -1,0 +1,256 @@
+<section>
+  <p class="eyebrow">FoodLoop · carte en direct</p>
+  <h1 class="page-title">Les surplus autour de vous</h1>
+  <p class="mt-2 max-w-3xl text-slate-500">
+    Un repère individuel par commerce ayant une offre encore disponible. Les
+    stocks se mettent à jour après une réservation et les dates limites sont
+    recalculées toutes les 30 secondes.
+  </p>
+  <div
+    class="panel mt-6 grid gap-4 md:grid-cols-[minmax(200px,1fr)_220px_auto_auto]"
+  >
+    <label class="text-sm font-semibold"
+      >Restaurant ou produit<input
+        class="field mt-1"
+        type="search"
+        [value]="searchTerm()"
+        (input)="setSearch($event)"
+        placeholder="Nom, catégorie, ville"
+    /></label>
+    <label class="text-sm font-semibold"
+      >Ville<select
+        class="field mt-1"
+        [value]="cityFilter()"
+        (change)="setCity($event)"
+      >
+        <option value="">Toutes les villes</option>
+        <option *ngFor="let city of cities()" [value]="city">{{ city }}</option>
+      </select></label
+    >
+    <label class="flex items-end gap-2 pb-3 text-sm"
+      ><input
+        type="checkbox"
+        [checked]="onlyWithSurplus()"
+        (change)="toggleSurplus($event)"
+      />
+      Surplus maintenant</label
+    >
+    <button class="btn-secondary self-end" type="button" (click)="locateMe()">
+      ⌖ Me localiser
+    </button>
+  </div>
+  <p
+    *ngIf="geolocationMessage()"
+    class="mt-2 text-sm text-slate-500"
+    role="status"
+  >
+    {{ geolocationMessage() }}
+  </p>
+  <div
+    *ngIf="snapshot().error"
+    class="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-900"
+  >
+    Données de carte indisponibles. Vérifiez JSON Server.
+  </div>
+  <div
+    class="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,.8fr)]"
+  >
+    <section class="panel overflow-hidden p-3 sm:p-5">
+      <header class="mb-3 flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold">Carte des commerces</h2>
+          <p class="text-xs text-slate-500">
+            Cliquez un repère pour ouvrir les produits de ce commerce.
+          </p>
+        </div>
+        <span
+          class="rounded-full bg-leaf/10 px-3 py-1 text-xs font-bold text-leaf"
+          >{{ visibleRestaurantCount() }} restaurants ·
+          {{ visibleOfferCount() }} surplus</span
+        >
+      </header>
+      <div
+        class="relative aspect-[23/15] w-full overflow-hidden rounded-xl border border-slate-200 bg-[#e8f0e8]"
+        role="group"
+        aria-label="Carte OpenStreetMap"
+      >
+        <img
+          *ngFor="let tile of mapTiles"
+          [src]="tile.url"
+          alt=""
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          class="pointer-events-none absolute max-w-none"
+          [style.left.%]="(tile.left / mapWidth) * 100"
+          [style.top.%]="(tile.top / mapHeight) * 100"
+          [style.width.%]="(256 / mapWidth) * 100"
+          [style.height.%]="(256 / mapHeight) * 100"
+          (load)="mapLoaded = true"
+        />
+        <div
+          *ngIf="!mapLoaded"
+          class="pointer-events-none absolute inset-0 grid place-items-center bg-[#e8f0e8]/90 p-6 text-center text-sm text-slate-600"
+        >
+          Fond OpenStreetMap · connexion Internet nécessaire.<br />Les commerces
+          et offres restent consultables dans la liste ci-dessous.
+        </div>
+        <button
+          *ngFor="let bubble of visibleBubbles()"
+          type="button"
+          class="absolute z-[1] grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-white text-[10px] font-black text-white shadow-lg transition hover:z-10 hover:scale-125"
+          [class.ring-4]="selectedId() === bubble.id"
+          [class.ring-harvest]="selectedId() === bubble.id"
+          [style.left.%]="(bubble.x / mapWidth) * 100"
+          [style.top.%]="(bubble.y / mapHeight) * 100"
+          [style.width.px]="bubbleRadius(bubble) * 2"
+          [style.height.px]="bubbleRadius(bubble) * 2"
+          [style.background]="bubbleColor(bubble)"
+          [attr.aria-label]="
+            bubble.restaurants[0].name +
+            ', ' +
+            bubble.availableOffers +
+            ' surplus'
+          "
+          (click)="selectRestaurant(bubble.id)"
+        >
+          {{ bubble.availableOffers }}
+        </button>
+        <span
+          *ngIf="userPosition() as position"
+          class="absolute z-10 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white bg-violet-700 shadow-lg"
+          [style.left.%]="(position.x / mapWidth) * 100"
+          [style.top.%]="(position.y / mapHeight) * 100"
+          aria-label="Votre position"
+        ></span>
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener"
+          class="absolute bottom-1 right-1 z-20 rounded bg-white/90 px-1.5 py-0.5 text-[10px] text-slate-700"
+          >© OpenStreetMap</a
+        >
+      </div>
+      <p class="mt-3 text-xs text-slate-500">
+        Vert : disponible · Rouge : échéance sous 60 min · Violet : vous. Un
+        léger décalage visuel évite de superposer les commerces d’une même
+        ville. Les adresses de cette base sont fictives et leurs coordonnées
+        restent estimées; aucun faux GPS exact n’est revendiqué.
+      </p>
+      <a
+        class="mt-1 inline-flex text-xs text-leaf underline"
+        href="https://www.openstreetmap.org/fixthemap"
+        target="_blank"
+        rel="noopener"
+        >Signaler un problème de carte</a
+      >
+    </section>
+    <aside class="space-y-4">
+      <section *ngIf="selectedBubble() as selected; else pickOne" class="panel">
+        <p class="eyebrow">
+          {{ selected.city }} ·
+          {{
+            selected.coordinateAccuracy === "exact"
+              ? "position GPS"
+              : "position estimée"
+          }}
+        </p>
+        <h2 class="mt-1 text-xl font-extrabold">
+          {{ selected.restaurants[0].name }}
+        </h2>
+        <p class="mt-1 text-sm text-slate-500">
+          {{ selected.restaurants[0].address }}, {{ selected.city }}
+        </p>
+        <p class="mt-2 text-xs text-slate-400">
+          {{ selected.latitude | number: "1.4-6" }},
+          {{ selected.longitude | number: "1.4-6" }}
+        </p>
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          <div class="rounded-xl bg-cream p-3">
+            <p class="text-xs text-slate-500">Surplus</p>
+            <p class="text-2xl font-black">{{ selected.availableOffers }}</p>
+          </div>
+          <div class="rounded-xl bg-cream p-3">
+            <p class="text-xs text-slate-500">Portions</p>
+            <p class="text-2xl font-black">{{ selected.availablePortions }}</p>
+          </div>
+        </div>
+        <div
+          *ngIf="offersFor(selected.restaurants[0].id).length; else noOffers"
+          class="mt-4 space-y-2"
+        >
+          <a
+            *ngFor="let offer of offersFor(selected.restaurants[0].id)"
+            [routerLink]="['/listings', offer.id]"
+            class="block rounded-xl border border-forest/10 bg-cream p-3"
+            ><span class="font-bold">{{ offer.title }}</span
+            ><span class="mt-1 block text-sm text-slate-600"
+              >{{ offer.availableQuantity }} portions ·
+              {{ offer.priceReduced | currency: "TND" : "DT " : "1.2-2"
+              }}<span *ngIf="isUrgent(offer)" class="ml-2 font-bold text-coral"
+                >Expire bientôt</span
+              ></span
+            ><span class="mt-1 block text-xs font-bold text-leaf"
+              >Détails et réserver →</span
+            ></a
+          >
+        </div>
+        <ng-template #noOffers
+          ><p class="mt-4 rounded-xl bg-slate-50 p-3 text-sm text-slate-500">
+            Aucun surplus disponible maintenant.
+          </p></ng-template
+        >
+      </section>
+      <ng-template #pickOne
+        ><section class="panel">
+          <h2 class="font-bold">Choisissez un restaurant</h2>
+          <p class="mt-1 text-sm text-slate-500">
+            La carte affiche individuellement chaque commerce correspondant aux
+            filtres.
+          </p>
+        </section></ng-template
+      >
+      <section class="panel">
+        <div class="flex justify-between">
+          <h2 class="font-bold">Restaurants affichés</h2>
+          <span class="text-xs text-slate-400">{{
+            visibleRestaurantCount()
+          }}</span>
+        </div>
+        <div class="mt-3 max-h-[440px] space-y-2 overflow-auto">
+          <button
+            *ngFor="let bubble of visibleBubbles()"
+            type="button"
+            class="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 p-3 text-left hover:bg-cream"
+            [class.border-leaf]="selectedId() === bubble.id"
+            (click)="selectRestaurant(bubble.id)"
+          >
+            <span class="min-w-0"
+              ><span class="block truncate font-semibold">{{
+                bubble.restaurants[0].name
+              }}</span
+              ><span class="text-xs text-slate-500"
+                >{{ bubble.city }} ·
+                {{
+                  bubble.coordinateAccuracy === "exact"
+                    ? "GPS exact"
+                    : "position estimée"
+                }}</span
+              ></span
+            ><span
+              class="rounded-full px-2.5 py-1 text-xs font-bold text-white"
+              [style.background]="bubbleColor(bubble)"
+              >{{ bubble.availableOffers }}</span
+            >
+          </button>
+          <p
+            *ngIf="!visibleBubbles().length"
+            class="p-4 text-sm text-slate-500"
+          >
+            Aucun restaurant n’a de surplus disponible selon les données
+            actuelles.
+          </p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,81 @@
+<section class="mx-auto max-w-2xl rounded-3xl bg-white p-8 shadow-xl md:p-10">
+  <p class="eyebrow">Créer un compte</p>
+  <h1 class="page-title mt-2">Rejoindre FoodLoop</h1>
+  <p class="mt-2 text-slate-500">
+    Votre compte est enregistré dans la base locale et vous connecte après
+    l’inscription.
+  </p>
+  <form
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+    class="mt-7 grid gap-5 sm:grid-cols-2"
+    novalidate
+  >
+    <label class="block text-sm font-semibold"
+      >Nom complet<input
+        class="field mt-1"
+        formControlName="name"
+        autocomplete="name"
+      /><span
+        *ngIf="form.controls.name.touched && form.controls.name.invalid"
+        class="mt-1 block text-xs text-coral"
+        >Deux caractères minimum.</span
+      ></label
+    >
+    <label class="block text-sm font-semibold"
+      >Email<input
+        class="field mt-1"
+        formControlName="email"
+        type="email"
+        autocomplete="email"
+      /><span
+        *ngIf="form.controls.email.touched && form.controls.email.invalid"
+        class="mt-1 block text-xs text-coral"
+        >Adresse email invalide.</span
+      ></label
+    >
+    <label class="block text-sm font-semibold"
+      >Mot de passe<input
+        class="field mt-1"
+        formControlName="password"
+        type="password"
+        autocomplete="new-password"
+      /><span
+        *ngIf="form.controls.password.touched && form.controls.password.invalid"
+        class="mt-1 block text-xs text-coral"
+        >8 caractères minimum.</span
+      ></label
+    >
+    <label class="block text-sm font-semibold"
+      >Téléphone<input
+        class="field mt-1"
+        formControlName="phone"
+        mask="00 000 000"
+    /></label>
+    <label class="block text-sm font-semibold sm:col-span-2"
+      >Type de compte<select class="field mt-1" formControlName="role">
+        <option value="citizen">Citoyen</option>
+        <option value="association">Association</option>
+        <option value="merchant">Commerçant</option>
+      </select></label
+    >
+    <p
+      *ngIf="error"
+      class="rounded-xl bg-rose-50 p-3 text-sm text-rose-800 sm:col-span-2"
+      role="alert"
+    >
+      {{ error }}
+    </p>
+    <button
+      class="btn-primary justify-center sm:col-span-2"
+      type="submit"
+      [disabled]="form.invalid || loading"
+    >
+      {{ loading ? "Création…" : "Créer mon compte" }}
+    </button>
+  </form>
+  <p class="mt-5 text-center text-sm text-slate-500">
+    Déjà inscrit ?
+    <a routerLink="/login" class="font-bold text-leaf">Se connecter</a>
+  </p>
+</section>

@@ -1,0 +1,22 @@
+<div class="flex flex-wrap gap-2">
+  @if (listing.availableQuantity > 0 && !expired) {
+    <button
+      class="btn-primary"
+      matTooltip="Créer une demande temporaire"
+      (click)="reserve.emit(listing)"
+    >
+      Réserver
+    </button>
+  } @else {
+    <span class="rounded-xl bg-slate-100 px-3 py-2 text-sm text-slate-500"
+      >Indisponible</span
+    >
+  }
+  <button class="btn-secondary" (click)="details.emit(listing)">Détails</button>
+  @if (canManage) {
+    <button class="btn-secondary" (click)="edit.emit(listing)">Modifier</button
+    ><button class="btn-secondary text-coral" (click)="remove.emit(listing)">
+      Supprimer
+    </button>
+  }
+</div>

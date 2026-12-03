@@ -1,0 +1,118 @@
+<section>
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="eyebrow">Marketplace</p>
+      <h1 class="page-title">Annonces alimentaires</h1>
+      <p class="text-slate-500">
+        Des produits sauvés du gaspillage, près de vous.
+      </p>
+    </div>
+    <button
+      *ngIf="
+        (user$ | async)?.role === 'merchant' ||
+        (user$ | async)?.role === 'admin'
+      "
+      class="btn-primary"
+      (click)="toggleForm()"
+    >
+      {{ showForm() ? "Fermer" : "＋ Publier une annonce" }}
+    </button>
+  </div>
+  <div class="panel mt-6" *ngIf="showForm()">
+    <h2 class="text-xl font-bold">
+      {{ editingId ? "Modifier l’annonce" : "Nouvelle annonce" }}
+    </h2>
+    <form
+      [formGroup]="form"
+      (ngSubmit)="publish()"
+      class="mt-4 grid gap-3 md:grid-cols-2"
+    >
+      <input
+        class="field"
+        formControlName="title"
+        placeholder="Nom du produit"
+      /><input
+        class="field"
+        formControlName="category"
+        placeholder="Catégorie"
+      /><textarea
+        class="field md:col-span-2"
+        formControlName="description"
+        placeholder="Description"
+      ></textarea
+      ><input
+        class="field"
+        type="number"
+        formControlName="quantity"
+        placeholder="Quantité"
+      /><input
+        class="field"
+        type="number"
+        formControlName="priceOriginal"
+        placeholder="Prix initial (TND)"
+      /><input
+        class="field"
+        type="number"
+        formControlName="priceReduced"
+        placeholder="Prix réduit (TND)"
+      /><input class="field" type="date" formControlName="expiryDate" /><input
+        class="field"
+        formControlName="location"
+        placeholder="Lieu de récupération"
+      /><input
+        class="field"
+        formControlName="imageUrl"
+        placeholder="URL image (facultatif)"
+      />
+      <div class="md:col-span-2 flex justify-end">
+        <button class="btn-primary" [disabled]="form.invalid">
+          {{ editingId ? "Enregistrer les modifications" : "Publier" }}
+        </button>
+      </div>
+    </form>
+    <p class="mt-2 text-xs text-slate-500">
+      Annonce enregistrée dans l’API FoodLoop (JSON Server).
+    </p>
+  </div>
+  <app-food-listing-filter
+    (changed)="onFilter($event)"
+    class="block mt-6"
+  ></app-food-listing-filter
+  ><app-food-listing-grid
+    [listings]="(listings$ | async) || [] | foodFilter: query() : category()"
+    [canManage]="canManage()"
+    (reserve)="reserve($event)"
+    (details)="details($event)"
+    (edit)="edit($event)"
+    (remove)="remove($event)"
+  ></app-food-listing-grid>
+  <div class="panel mt-8">
+    <h2 class="font-bold">Enrichir une annonce avec Open Food Facts</h2>
+    <p class="mt-1 text-sm text-slate-500">
+      Recherche de produits publics, pas d'annonces FoodLoop.
+    </p>
+    <div class="mt-3 flex gap-2">
+      <input
+        class="field"
+        [(ngModel)]="productQuery"
+        placeholder="Ex. lait, yaourt, pain"
+      /><button class="btn-secondary" (click)="searchProducts()">
+        Rechercher
+      </button>
+    </div>
+    <p *ngIf="productsLoading$ | async" class="mt-3 text-sm">Recherche…</p>
+    <div
+      *ngIf="products$ | async as products"
+      class="mt-3 grid gap-2 md:grid-cols-2"
+    >
+      <button
+        *ngFor="let p of products"
+        (click)="useProduct(p)"
+        class="rounded-xl border p-3 text-left hover:bg-cream"
+      >
+        <strong>{{ p.product_name || "Produit sans nom" }}</strong
+        ><span class="block text-xs text-slate-500">{{ p.brands }}</span>
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,2 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = { content: ['./src/**/*.{html,ts}'], theme: { extend: { colors: { forest: '#173F35', leaf: '#3E8B62', cream: '#F1EBDD', harvest: '#F4A340', coral: '#E76F51' } } }, plugins: [] };

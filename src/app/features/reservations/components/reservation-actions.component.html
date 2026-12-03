@@ -1,0 +1,23 @@
+<div
+  class="flex flex-wrap gap-2"
+  *ngIf="reservation.status === 'pending' && canManage"
+>
+  <button class="btn-primary" (click)="change.emit('confirmed')">
+    Confirmer</button
+  ><button class="btn-secondary" (click)="change.emit('rejected')">
+    Refuser
+  </button>
+</div>
+<button
+  *ngIf="reservation.status === 'pending' && !canManage"
+  class="btn-secondary"
+  (click)="change.emit('cancelled')"
+>
+  Annuler ma demande</button
+><button
+  *ngIf="reservation.status === 'confirmed' && canManage"
+  class="btn-primary"
+  (click)="change.emit('completed')"
+>
+  Confirmer la collecte
+</button>

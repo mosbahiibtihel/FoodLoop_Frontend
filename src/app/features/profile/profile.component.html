@@ -1,0 +1,26 @@
+<div class="max-w-2xl panel">
+  <h1 class="text-2xl font-extrabold">Mon profil</h1>
+  <p class="mt-2 text-slate-500">Profil de démonstration non sécurisé.</p>
+  <ng-container *ngIf="user$ | async as user"
+    ><dl class="mt-5 space-y-3">
+      <div>
+        <dt class="text-xs uppercase text-slate-400">Nom</dt>
+        <dd class="font-semibold">{{ user.name }}</dd>
+      </div>
+      <div>
+        <dt class="text-xs uppercase text-slate-400">Email</dt>
+        <dd class="font-semibold">{{ user.email }}</dd>
+      </div>
+      <div>
+        <dt class="text-xs uppercase text-slate-400">Rôle</dt>
+        <dd class="font-semibold">{{ user.role }}</dd>
+      </div>
+    </dl>
+    <label class="mt-5 block text-sm font-semibold"
+      >Téléphone (exemple NGX-Mask)<input
+        class="field mt-1"
+        type="text"
+        mask="00 000 000"
+        placeholder="12 345 678" /></label
+  ></ng-container>
+</div>

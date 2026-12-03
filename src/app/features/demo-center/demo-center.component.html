@@ -1,0 +1,169 @@
+<section>
+  <p class="eyebrow">Simulation de démonstration</p>
+  <h1 class="page-title">FoodLoop Live Simulation</h1>
+  <p class="mt-2 max-w-3xl text-slate-600">
+    Un scénario complet piloté par NgRx Effects et les mêmes services métier que
+    l’application : publication, réservation, notification, collecte et recalcul
+    d’impact.
+  </p>
+
+  <div
+    class="mt-4 rounded-2xl border border-leaf/20 bg-leaf/5 p-4 text-sm text-slate-700"
+  >
+    <p class="font-bold">Comment lancer la démonstration</p>
+    <ol class="mt-2 list-inside list-decimal space-y-1">
+      <li>
+        Connectez-vous avec admin&#64;foodloop.tn et le mot de passe
+        FoodLoop2026!. Le rôle est déjà associé au compte.
+      </li>
+      <li>L’API JSON Server doit tourner sur le port 3000.</li>
+      <li>
+        Ouvrez « Démo Live » dans la navigation, puis cliquez sur « Lancer
+        FoodLoop Live Simulation ».
+      </li>
+      <li>
+        Suivez la timeline; ouvrez ensuite le Dashboard pour voir les portions
+        et économies recalculées.
+      </li>
+    </ol>
+    <p class="mt-2 text-xs text-slate-500">
+      Le scénario utilise l’offre, la réservation et les notifications réelles
+      de l’API locale. Les écritures persistent dans db.json.
+    </p>
+  </div>
+
+  <div class="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)]">
+    <article
+      class="panel overflow-hidden border-forest/10 bg-gradient-to-br from-forest to-leaf text-white"
+    >
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-bold"
+            >Scénario · prêt</span
+          >
+          <h2 class="mt-5 text-2xl font-extrabold">
+            Sauver un surplus avant expiration
+          </h2>
+          <p class="mt-2 text-white/75">Restaurant partenaire à Monastir</p>
+        </div>
+        <span class="text-4xl">♻</span>
+      </div>
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <div class="rounded-xl bg-white/10 p-4">
+          <p class="text-sm text-white/70">Offre publiée</p>
+          <p class="mt-1 text-2xl font-black">15 portions</p>
+          <p>Couscous · 2,50 DT / portion</p>
+        </div>
+        <div class="rounded-xl bg-white/10 p-4">
+          <p class="text-sm text-white/70">Résultat attendu</p>
+          <p class="mt-1 text-2xl font-black">3 portions</p>
+          <p>7,50 DT d’économies calculées</p>
+        </div>
+      </div>
+      <p class="mt-4 text-sm text-white/75">
+        15 portions publiées → 3 réservées → association sélectionnée → collecte
+        confirmée → impact actualisé.
+      </p>
+      <button
+        class="mt-6 rounded-xl bg-harvest px-5 py-3 font-bold text-forest transition hover:bg-white disabled:cursor-wait disabled:opacity-60"
+        type="button"
+        [disabled]="(simulation$ | async)?.phase === 'running'"
+        (click)="start()"
+      >
+        {{
+          (simulation$ | async)?.phase === "running"
+            ? "Simulation en cours…"
+            : "Lancer FoodLoop Live Simulation"
+        }}
+      </button>
+    </article>
+
+    <article class="panel">
+      <p class="eyebrow">État du scénario</p>
+      <h2 class="mt-1 text-xl font-bold">
+        {{ phaseLabel((simulation$ | async)?.phase) }}
+      </h2>
+      <ng-container *ngIf="simulation$ | async as simulation"
+        ><div class="mt-5 grid grid-cols-2 gap-3">
+          <div class="rounded-xl bg-cream p-4">
+            <p class="text-xs uppercase text-slate-500">Portions sauvées</p>
+            <p class="mt-2 text-3xl font-black">
+              {{ simulation.portionsSaved }}
+            </p>
+          </div>
+          <div class="rounded-xl bg-cream p-4">
+            <p class="text-xs uppercase text-slate-500">Économies</p>
+            <p class="mt-2 text-3xl font-black">
+              {{ simulation.savingsTnd | number: "1.2-2" }} DT
+            </p>
+          </div>
+        </div>
+        <p *ngIf="simulation.match" class="mt-4 text-sm text-slate-600">
+          Association sélectionnée :
+          <strong>{{ simulation.match.associationName }}</strong
+          >. {{ simulation.match.reason }}
+        </p>
+        <p
+          *ngIf="simulation.error"
+          class="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-coral"
+        >
+          {{ simulation.error }}
+        </p></ng-container
+      ><a routerLink="/dashboard" class="mt-5 inline-flex font-bold text-leaf"
+        >Retour au tableau d’impact →</a
+      >
+    </article>
+  </div>
+
+  <section class="panel mt-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="eyebrow">Journal NgRx</p>
+        <h2 class="mt-1 text-xl font-bold">Timeline des événements</h2>
+      </div>
+      <span class="text-sm text-slate-500"
+        >Les données sont écrites dans JSON Server.</span
+      >
+    </div>
+    <ol class="mt-5 space-y-0" *ngIf="simulation$ | async as simulation">
+      <li
+        *ngFor="let event of simulation.events; let last = last"
+        class="relative flex gap-4 pb-6"
+      >
+        <div class="flex w-6 flex-col items-center">
+          <span
+            class="z-10 mt-1 h-3 w-3 rounded-full"
+            [ngClass]="
+              event.type === 'SimulationFailed' ? 'bg-coral' : 'bg-leaf'
+            "
+          ></span
+          ><span *ngIf="!last" class="h-full w-px bg-forest/15"></span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-bold">{{ event.title }}</h3>
+            <time class="text-xs text-slate-400">{{
+              event.at | date: "HH:mm:ss"
+            }}</time>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">{{ event.detail }}</p>
+          <code class="mt-1 inline-block text-xs text-slate-400">{{
+            event.type
+          }}</code>
+        </div>
+      </li>
+      <li
+        *ngIf="!simulation.events.length"
+        class="rounded-xl bg-cream p-5 text-sm text-slate-500"
+      >
+        Appuyez sur le bouton pour déclencher les véritables actions NgRx du
+        scénario.
+      </li>
+    </ol>
+  </section>
+  <p class="mt-4 text-xs text-slate-500">
+    Chaque lancement crée des enregistrements de démonstration persistants
+    (offre, réservation, notifications). Ils sont identifiables par le titre «
+    Démonstration » et visibles dans l’administration.
+  </p>
+</section>

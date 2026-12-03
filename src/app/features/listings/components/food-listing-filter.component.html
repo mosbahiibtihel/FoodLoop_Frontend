@@ -1,0 +1,18 @@
+<div class="card mb-6 grid gap-3 p-4 md:grid-cols-[1fr_220px]">
+  <input
+    class="field"
+    placeholder="Rechercher un produit ou commerce…"
+    [ngModel]="query"
+    (ngModelChange)="query = $event; emitChange()"
+  /><select
+    class="field"
+    [ngModel]="category"
+    (ngModelChange)="category = $event; emitChange()"
+  >
+    <option value="">Toutes les catégories</option>
+    <option>Boulangerie</option>
+    <option>Fruits et légumes</option>
+    <option>Plats préparés</option>
+    <option>Fruits et légumes</option>
+  </select>
+</div>

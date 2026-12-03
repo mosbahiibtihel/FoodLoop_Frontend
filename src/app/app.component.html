@@ -1,0 +1,68 @@
+<div class="min-h-screen">
+  <header
+    class="sticky top-0 z-20 border-b border-forest/10 bg-cream/95 backdrop-blur"
+  >
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
+      <a routerLink="/" class="flex items-center gap-2"
+        ><span
+          class="grid h-10 w-10 place-items-center rounded-xl bg-forest text-xl text-white"
+          >♻</span
+        ><span
+          ><strong class="block text-lg leading-none">FoodLoop</strong
+          ><small class="text-xs text-slate-500"
+            >Save Food. Share Good.</small
+          ></span
+        ></a
+      >
+      <nav class="hidden items-center gap-6 text-sm font-semibold md:flex">
+        <a routerLink="/listings" routerLinkActive="text-leaf">Annonces</a
+        ><a routerLink="/restaurants" routerLinkActive="text-leaf"
+          >Restaurants</a
+        ><a routerLink="/map" routerLinkActive="text-leaf">Carte</a
+        ><a *ngIf="user()" routerLink="/dashboard">Tableau de bord</a
+        ><a *ngIf="user()" routerLink="/reservations"
+          >Réservations
+          <span
+            *ngIf="unread() > 0"
+            class="rounded-full bg-coral px-2 py-0.5 text-xs text-white"
+            >{{ unread() }}</span
+          ></a
+        ><a *ngIf="user()?.role === 'admin'" routerLink="/admin">Admin</a
+        ><a routerLink="/demo-center">Démo Live</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a *ngIf="!user()" routerLink="/login" class="btn-primary text-sm"
+          >Connexion</a
+        ><ng-container *ngIf="user() as u"
+          ><a
+            routerLink="/profile"
+            class="hidden text-sm font-semibold sm:block"
+            >{{ u.name }} · {{ u.role }}</a
+          ><button class="btn-secondary text-sm" (click)="logout()">
+            Quitter
+          </button></ng-container
+        ><button class="btn-secondary px-3 md:hidden" (click)="toggleMenu()">
+          ☰
+        </button>
+      </div>
+    </div>
+    <div
+      *ngIf="menuOpen()"
+      class="border-t border-forest/10 px-4 py-3 md:hidden"
+    >
+      <a class="mr-4" routerLink="/listings">Annonces</a
+      ><a class="mr-4" routerLink="/restaurants">Restaurants</a
+      ><a class="mr-4" routerLink="/map">Carte</a
+      ><a *ngIf="user()" routerLink="/dashboard">Dashboard</a
+      ><a class="mr-4" routerLink="/demo-center">Démo Live</a>
+    </div>
+  </header>
+  <main class="mx-auto max-w-7xl px-4 py-8">
+    <router-outlet></router-outlet>
+  </main>
+  <footer class="mt-16 bg-forest px-4 py-8 text-center text-sm text-white/70">
+    <strong class="text-white">FoodLoop</strong> · Moins de gaspillage, plus de
+    partage.
+    <p class="mt-1">Prototype pédagogique — API locale JSON Server.</p>
+  </footer>
+</div>
