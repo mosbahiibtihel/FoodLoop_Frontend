@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from "@angular/core";
 import { combineLatest, of, timer } from "rxjs";
 import { catchError, map, shareReplay } from "rxjs/operators";
 import { toSignal } from "@angular/core/rxjs-interop";
-import { FoodListing } from "../../core/models/foodloop.models";
+import { FoodListing } from "../../core/models";
 import { FoodListingService } from "../../core/services/food-listing.service";
 import { RestaurantService } from "../../core/services/restaurant.service";
 import { RestaurantMapService } from "../../core/services/restaurant-map.service";

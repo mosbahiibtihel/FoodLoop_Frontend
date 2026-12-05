@@ -7,7 +7,7 @@ import { FoodListingService } from "../../core/services/food-listing.service";
 import { ReservationService } from "../../core/services/reservation.service";
 import { ReviewService } from "../../core/services/review.service";
 import { NotificationService } from "../../core/services/notification.service";
-import { UserRole } from "../../core/models/foodloop.models";
+import { UserRole } from "../../core/models";
 
 type Collection =
   | "restaurants"

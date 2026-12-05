@@ -4,7 +4,7 @@ import { HttpClient } from "@angular/common/http";
 import { Store } from "@ngrx/store";
 import { firstValueFrom } from "rxjs";
 import { login, logout } from "../store/foodloop.actions";
-import { User, UserRole } from "../models/foodloop.models";
+import { User, UserRole } from "../models";
 
 interface AuthResponse {
   user: User;

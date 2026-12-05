@@ -9,7 +9,7 @@ import {
   deleteListing,
   setListings,
 } from "../store/foodloop.actions";
-import { FoodListing } from "../models/foodloop.models";
+import { FoodListing } from "../models";
 import { selectListings } from "../store/foodloop.selectors";
 
 @Injectable({ providedIn: "root" })

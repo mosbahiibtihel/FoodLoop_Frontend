@@ -6,7 +6,7 @@ import {
   User,
   Review,
   FoodProduct,
-} from "../models/foodloop.models";
+} from "../models";
 import { DonationMatch } from "../models/impact.models";
 export const login = createAction("[Auth] Login", props<{ user: User }>());
 export const logout = createAction("[Auth] Logout");

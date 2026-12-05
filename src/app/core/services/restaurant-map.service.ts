@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { FoodListing, Restaurant } from "../models/foodloop.models";
+import { FoodListing, Restaurant } from "../models";
 import {
   BaseMapTile,
   RestaurantMapBubble,

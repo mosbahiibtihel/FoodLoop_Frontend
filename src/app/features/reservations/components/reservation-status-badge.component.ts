@@ -1,5 +1,5 @@
 import { Component, Input } from "@angular/core";
-import { ReservationStatus } from "../../../core/models/foodloop.models";
+import { ReservationStatus } from "../../../core/models";
 const labels: Record<ReservationStatus, string> = {
   pending: "En attente",
   confirmed: "Confirmée",

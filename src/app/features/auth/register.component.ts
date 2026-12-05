@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { FormBuilder, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
 import { AuthService } from "../../core/services/auth.service";
-import { UserRole } from "../../core/models/foodloop.models";
+import { UserRole } from "../../core/models";
 
 @Component({
   selector: "app-register",

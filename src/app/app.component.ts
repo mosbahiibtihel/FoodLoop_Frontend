@@ -4,7 +4,7 @@ import { Router } from "@angular/router";
 import { AuthService } from "./core/services/auth.service";
 import { selectUser, selectUnreadCount } from "./core/store/foodloop.selectors";
 import { Observable } from "rxjs";
-import { User } from "./core/models/foodloop.models";
+import { User } from "./core/models";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { FoodListingService } from "./core/services/food-listing.service";
 import { ReservationService } from "./core/services/reservation.service";

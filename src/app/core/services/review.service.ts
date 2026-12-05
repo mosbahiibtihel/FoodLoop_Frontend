@@ -5,7 +5,7 @@ import { Store } from "@ngrx/store";
 import { firstValueFrom } from "rxjs";
 import { addReview, setReviews } from "../store/foodloop.actions";
 import { selectReservations, selectUser } from "../store/foodloop.selectors";
-import { Review } from "../models/foodloop.models";
+import { Review } from "../models";
 @Injectable({ providedIn: "root" })
 export class ReviewService {
   private readonly api = apiUrl("/reviews");

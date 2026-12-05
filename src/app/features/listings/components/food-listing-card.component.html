@@ -19,7 +19,29 @@
           {{ listing.merchantName }} · {{ listing.location }}
         </p>
       </div>
-      <app-listing-status-badge [status]="listing.status" />
+      <div class="flex flex-col items-end gap-2">
+        <app-listing-status-badge [status]="listing.status" />
+        <button
+          type="button"
+          class="rounded-full border px-3 py-1 text-sm font-semibold transition hover:bg-cream"
+          [class.text-coral]="userId && favorites.has(userId, listing.id)"
+          [attr.aria-pressed]="
+            userId ? favorites.has(userId, listing.id) : false
+          "
+          [attr.aria-label]="
+            userId && favorites.has(userId, listing.id)
+              ? 'Retirer des favoris'
+              : 'Ajouter aux favoris'
+          "
+          (click)="toggleFavorite()"
+        >
+          {{
+            userId && favorites.has(userId, listing.id)
+              ? "♥ Favori"
+              : "♡ Favori"
+          }}
+        </button>
+      </div>
     </div>
     <p class="text-sm text-slate-600">{{ listing.description }}</p>
     <div class="flex items-end justify-between">

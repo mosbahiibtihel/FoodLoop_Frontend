@@ -1,7 +1,7 @@
 import { Injectable, inject } from "@angular/core";
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { Observable, map } from "rxjs";
-import { FoodProduct } from "../models/foodloop.models";
+import { FoodProduct } from "../models";
 @Injectable({ providedIn: "root" })
 export class OpenFoodFactsService {
   private http = inject(HttpClient);

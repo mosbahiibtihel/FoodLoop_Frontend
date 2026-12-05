@@ -1,4 +1,4 @@
-import { Restaurant } from "./foodloop.models";
+import { Restaurant } from "./restaurant.model";
 
 export interface RestaurantMapBubble {
   id: string;

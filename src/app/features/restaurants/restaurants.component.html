@@ -11,10 +11,16 @@
       class="field"
       type="search"
       [(ngModel)]="query"
+      (ngModelChange)="resetPage()"
       placeholder="Rechercher un restaurant, une ville…"
       aria-label="Rechercher un restaurant"
     />
-    <select class="field" [(ngModel)]="city" aria-label="Filtrer par ville">
+    <select
+      class="field"
+      [(ngModel)]="city"
+      (ngModelChange)="resetPage()"
+      aria-label="Filtrer par ville"
+    >
       <option value="">Toutes les villes</option>
       <option *ngFor="let name of cities" [value]="name">{{ name }}</option>
     </select>
@@ -36,7 +42,7 @@
 
   <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" *ngIf="!loading">
     <article
-      *ngFor="let restaurant of filteredRestaurants; trackBy: trackById"
+      *ngFor="let restaurant of pagedRestaurants; trackBy: trackById"
       class="overflow-hidden rounded-2xl border border-forest/10 bg-white shadow-sm"
     >
       <img
@@ -69,6 +75,31 @@
       </div>
     </article>
   </div>
+  <nav
+    *ngIf="!loading && filteredRestaurants.length > pageSize"
+    class="mt-6 flex items-center justify-center gap-3"
+    aria-label="Pagination des restaurants"
+  >
+    <button
+      class="btn-secondary"
+      type="button"
+      (click)="changePage(currentPage - 1)"
+      [disabled]="currentPage === 1"
+    >
+      Précédent
+    </button>
+    <span class="text-sm text-slate-600" aria-live="polite">
+      Page {{ currentPage }} sur {{ pageCount }}
+    </span>
+    <button
+      class="btn-secondary"
+      type="button"
+      (click)="changePage(currentPage + 1)"
+      [disabled]="currentPage === pageCount"
+    >
+      Suivant
+    </button>
+  </nav>
   <div
     *ngIf="!loading && filteredRestaurants.length === 0"
     class="panel mt-5 text-slate-500"

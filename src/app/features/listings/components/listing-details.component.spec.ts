@@ -1,7 +1,7 @@
 import { FormBuilder } from "@angular/forms";
 import { ActivatedRoute, convertToParamMap, Router } from "@angular/router";
 import { of } from "rxjs";
-import { FoodListing } from "../../../core/models/foodloop.models";
+import { FoodListing } from "../../../core/models";
 import { ReservationService } from "../../../core/services/reservation.service";
 import { ListingDetailsComponent } from "./listing-details.component";
 

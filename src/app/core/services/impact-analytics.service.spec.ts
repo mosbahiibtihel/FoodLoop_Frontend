@@ -1,9 +1,4 @@
-import {
-  FoodListing,
-  Reservation,
-  Restaurant,
-  User,
-} from "../models/foodloop.models";
+import { FoodListing, Reservation, Restaurant, User } from "../models";
 import { ImpactAnalyticsService } from "./impact-analytics.service";
 import { FoodLoopRescueCopilotService } from "./foodloop-rescue-copilot.service";
 

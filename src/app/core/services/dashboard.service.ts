@@ -4,7 +4,7 @@ import { HttpClient } from "@angular/common/http";
 import { Store } from "@ngrx/store";
 import { combineLatest, of, timer } from "rxjs";
 import { catchError, map, shareReplay } from "rxjs/operators";
-import { Restaurant, User } from "../models/foodloop.models";
+import { Restaurant, User } from "../models";
 import { ImpactAnalyticsService } from "./impact-analytics.service";
 import { FoodLoopRescueCopilotService } from "./foodloop-rescue-copilot.service";
 import { FoodListingService } from "./food-listing.service";

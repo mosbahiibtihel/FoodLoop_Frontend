@@ -8,11 +8,7 @@ import {
 } from "../../core/store/foodloop.selectors";
 import { ReservationService } from "../../core/services/reservation.service";
 import { ReviewService } from "../../core/services/review.service";
-import {
-  Reservation,
-  ReservationStatus,
-  User,
-} from "../../core/models/foodloop.models";
+import { Reservation, ReservationStatus, User } from "../../core/models";
 @Component({
   selector: "app-reservations",
   templateUrl: "./reservations.component.html",

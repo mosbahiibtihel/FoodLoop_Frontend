@@ -3,7 +3,7 @@ import { ActivatedRoute } from "@angular/router";
 import { Store } from "@ngrx/store";
 import { combineLatest, of } from "rxjs";
 import { catchError, map, switchMap } from "rxjs/operators";
-import { FoodListing, Restaurant } from "../../core/models/foodloop.models";
+import { FoodListing, Restaurant } from "../../core/models";
 import { RestaurantService } from "../../core/services/restaurant.service";
 import { selectListings } from "../../core/store/foodloop.selectors";
 

@@ -1,10 +1,5 @@
 import { Injectable } from "@angular/core";
-import {
-  FoodListing,
-  Reservation,
-  Restaurant,
-  User,
-} from "../models/foodloop.models";
+import { FoodListing, Reservation, Restaurant, User } from "../models";
 import { ImpactInsight } from "../models/impact.models";
 
 /** Explainable operational recommendations derived from FoodLoop's live data. */

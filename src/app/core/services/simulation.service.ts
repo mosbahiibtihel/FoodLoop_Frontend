@@ -3,7 +3,7 @@ import { Injectable } from "@angular/core";
 import { Action, Store } from "@ngrx/store";
 import { HttpClient } from "@angular/common/http";
 import { firstValueFrom } from "rxjs";
-import { FoodListing, Reservation, User } from "../models/foodloop.models";
+import { FoodListing, Reservation, User } from "../models";
 import * as A from "../store/foodloop.actions";
 import { selectReservations } from "../store/foodloop.selectors";
 import { FoodListingService } from "./food-listing.service";

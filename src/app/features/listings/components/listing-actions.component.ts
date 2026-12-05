@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from "@angular/core";
-import { FoodListing } from "../../../core/models/foodloop.models";
+import { FoodListing } from "../../../core/models";
 @Component({
   selector: "app-listing-actions",
   templateUrl: "./listing-actions.component.html",

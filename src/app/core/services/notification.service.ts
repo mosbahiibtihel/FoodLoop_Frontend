@@ -9,7 +9,7 @@ import {
   markNotificationRead,
   setNotifications,
 } from "../store/foodloop.actions";
-import { Notification } from "../models/foodloop.models";
+import { Notification } from "../models";
 
 @Injectable({ providedIn: "root" })
 export class NotificationService {

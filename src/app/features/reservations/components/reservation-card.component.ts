@@ -1,8 +1,5 @@
 import { Component, EventEmitter, Input, Output } from "@angular/core";
-import {
-  Reservation,
-  ReservationStatus,
-} from "../../../core/models/foodloop.models";
+import { Reservation, ReservationStatus } from "../../../core/models";
 @Component({
   selector: "app-reservation-card",
   templateUrl: "./reservation-card.component.html",

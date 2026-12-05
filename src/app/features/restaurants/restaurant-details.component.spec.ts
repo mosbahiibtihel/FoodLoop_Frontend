@@ -1,6 +1,6 @@
 import { ActivatedRoute, convertToParamMap } from "@angular/router";
 import { of, firstValueFrom } from "rxjs";
-import { Restaurant, FoodListing } from "../../core/models/foodloop.models";
+import { Restaurant, FoodListing } from "../../core/models";
 import { RestaurantService } from "../../core/services/restaurant.service";
 import { selectListings } from "../../core/store/foodloop.selectors";
 import { RestaurantDetailsComponent } from "./restaurant-details.component";

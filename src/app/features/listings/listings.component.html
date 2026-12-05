@@ -75,17 +75,55 @@
     </p>
   </div>
   <app-food-listing-filter
+    [categories]="categories"
     (changed)="onFilter($event)"
     class="block mt-6"
-  ></app-food-listing-filter
-  ><app-food-listing-grid
-    [listings]="(listings$ | async) || [] | foodFilter: query() : category()"
+  ></app-food-listing-filter>
+  <p class="mb-3 text-sm text-slate-500" aria-live="polite">
+    {{ filteredListings.length }} offre(s) trouvée(s)
+  </p>
+  <button
+    class="btn-secondary mb-4"
+    type="button"
+    (click)="toggleFavoritesFilter()"
+    [attr.aria-pressed]="showFavorites()"
+  >
+    {{ showFavorites() ? "Voir toutes les offres" : "Afficher mes favoris" }}
+  </button>
+  <app-food-listing-grid
+    [listings]="pagedListings"
     [canManage]="canManage()"
+    [userId]="user?.id || null"
     (reserve)="reserve($event)"
     (details)="details($event)"
     (edit)="edit($event)"
     (remove)="remove($event)"
   ></app-food-listing-grid>
+  <nav
+    *ngIf="filteredListings.length > pageSize"
+    class="mt-6 flex items-center justify-center gap-3"
+    aria-label="Pagination des offres"
+  >
+    <button
+      class="btn-secondary"
+      type="button"
+      (click)="changePage(currentPage() - 1)"
+      [disabled]="currentPage() === 1"
+    >
+      Précédent
+    </button>
+    <span class="text-sm text-slate-600" aria-live="polite">
+      Page {{ currentPage() }} sur {{ pageCount }}
+    </span>
+    <button
+      class="btn-secondary"
+      type="button"
+      (click)="changePage(currentPage() + 1)"
+      [disabled]="currentPage() === pageCount"
+    >
+      Suivant
+    </button>
+  </nav>
   <div class="panel mt-8">
     <h2 class="font-bold">Enrichir une annonce avec Open Food Facts</h2>
     <p class="mt-1 text-sm text-slate-500">

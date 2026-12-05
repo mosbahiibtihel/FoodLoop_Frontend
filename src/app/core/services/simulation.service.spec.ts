@@ -5,7 +5,7 @@ import {
   Reservation,
   Restaurant,
   User,
-} from "../models/foodloop.models";
+} from "../models";
 import * as A from "../store/foodloop.actions";
 import { SimulationService } from "./simulation.service";
 

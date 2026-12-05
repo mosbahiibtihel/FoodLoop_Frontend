@@ -9,7 +9,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { Store } from "@ngrx/store";
 import { Observable, map, switchMap, tap } from "rxjs";
 import { ToastrService } from "ngx-toastr";
-import { FoodListing, UserRole } from "../../../core/models/foodloop.models";
+import { FoodListing, UserRole } from "../../../core/models";
 import {
   ReservationOrderDetails,
   ReservationService,

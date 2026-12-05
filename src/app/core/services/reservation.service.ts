@@ -13,11 +13,7 @@ import {
   selectReservations,
   selectUser,
 } from "../store/foodloop.selectors";
-import {
-  Reservation,
-  ReservationStatus,
-  User,
-} from "../models/foodloop.models";
+import { Reservation, ReservationStatus, User } from "../models";
 
 export interface ReservationOrderDetails {
   pickupName: string;

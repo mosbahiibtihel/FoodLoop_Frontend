@@ -1,4 +1,4 @@
-import { FoodListing, Restaurant } from "../models/foodloop.models";
+import { FoodListing, Restaurant } from "../models";
 import { RestaurantMapService } from "./restaurant-map.service";
 
 describe("RestaurantMapService", () => {

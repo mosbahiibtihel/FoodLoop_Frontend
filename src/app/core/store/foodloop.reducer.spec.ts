@@ -1,4 +1,4 @@
-import { FoodListing, Reservation } from "../models/foodloop.models";
+import { FoodListing, Reservation } from "../models";
 import { foodLoopReducer, initialState } from "./foodloop.reducer";
 import * as A from "./foodloop.actions";
 

@@ -5,7 +5,7 @@ import {
   HttpTestingController,
 } from "@angular/common/http/testing";
 import { MockStore, provideMockStore } from "@ngrx/store/testing";
-import { FoodListing, User } from "../models/foodloop.models";
+import { FoodListing, User } from "../models";
 import { selectListings } from "../store/foodloop.selectors";
 import { ReservationService } from "./reservation.service";
 

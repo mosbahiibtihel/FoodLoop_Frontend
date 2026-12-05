@@ -8,7 +8,7 @@ import {
   Review,
   User,
   FoodProduct,
-} from "../models/foodloop.models";
+} from "../models";
 import { SimulationState } from "../models/impact.models";
 export interface FoodLoopState {
   user: User | null;

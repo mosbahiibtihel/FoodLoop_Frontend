@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from "@angular/core";
-import { FoodListing } from "../../core/models/foodloop.models";
+import { FoodListing } from "../../core/models";
 @Pipe({ name: "foodFilter", pure: true })
 export class FoodFilterPipe implements PipeTransform {
   transform(

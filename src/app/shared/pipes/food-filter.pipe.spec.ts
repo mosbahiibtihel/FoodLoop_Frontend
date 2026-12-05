@@ -1,5 +1,5 @@
 import { FoodFilterPipe } from "./food-filter.pipe";
-import { FoodListing } from "../../core/models/foodloop.models";
+import { FoodListing } from "../../core/models";
 describe("FoodFilterPipe", () => {
   const pipe = new FoodFilterPipe();
   const base: FoodListing = {

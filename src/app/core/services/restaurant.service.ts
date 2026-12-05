@@ -2,7 +2,7 @@ import { apiUrl } from "../config/api.config";
 import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
-import { Restaurant } from "../models/foodloop.models";
+import { Restaurant } from "../models";
 
 @Injectable({ providedIn: "root" })
 export class RestaurantService {

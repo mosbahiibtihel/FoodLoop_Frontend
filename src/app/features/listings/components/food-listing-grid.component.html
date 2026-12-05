@@ -3,6 +3,7 @@
     *ngFor="let listing of listings"
     [listing]="listing"
     [canManage]="canManage"
+    [userId]="userId"
     (reserve)="reserve.emit($event)"
     (details)="details.emit($event)"
     (edit)="edit.emit($event)"

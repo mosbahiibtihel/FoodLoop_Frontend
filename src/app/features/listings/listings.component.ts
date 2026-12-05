@@ -4,11 +4,7 @@ import { Store } from "@ngrx/store";
 import { Router } from "@angular/router";
 import { ToastrService } from "ngx-toastr";
 import { Observable } from "rxjs";
-import {
-  FoodListing,
-  FoodProduct,
-  User,
-} from "../../core/models/foodloop.models";
+import { FoodListing, FoodProduct, User } from "../../core/models";
 import { FoodListingService } from "../../core/services/food-listing.service";
 import {
   selectListings,
@@ -17,6 +13,8 @@ import {
   selectProductsLoading,
 } from "../../core/store/foodloop.selectors";
 import { searchProducts } from "../../core/store/foodloop.actions";
+import { FoodFilterPipe } from "../../shared/pipes/food-filter.pipe";
+import { FavoriteService } from "../../core/services/favorite.service";
 @Component({
   selector: "app-listings",
   templateUrl: "./listings.component.html",
@@ -26,6 +24,9 @@ export class ListingsComponent implements OnInit {
   editingId: string | null = null;
   query = signal("");
   category = signal("");
+  showFavorites = signal(false);
+  currentPage = signal(1);
+  readonly pageSize = 12;
   productQuery = "";
   listings: FoodListing[] = [];
   user: User | null = null;
@@ -53,6 +54,7 @@ export class ListingsComponent implements OnInit {
     private listingService: FoodListingService,
     private toast: ToastrService,
     private router: Router,
+    private favorites: FavoriteService,
   ) {}
   ngOnInit(): void {
     this.listings$.subscribe((v) => (this.listings = v));
@@ -64,6 +66,42 @@ export class ListingsComponent implements OnInit {
   onFilter(value: { query: string; category: string }): void {
     this.query.set(value.query);
     this.category.set(value.category);
+    this.currentPage.set(1);
+  }
+  get categories(): string[] {
+    return [...new Set(this.listings.map((listing) => listing.category))].sort(
+      (left, right) => left.localeCompare(right, "fr"),
+    );
+  }
+  get filteredListings(): FoodListing[] {
+    const filtered = new FoodFilterPipe().transform(
+      this.listings,
+      this.query(),
+      this.category(),
+    );
+    if (!this.showFavorites() || !this.user) return filtered;
+    const favoriteIds = new Set(this.favorites.getIds(this.user.id));
+    return filtered.filter((listing) => favoriteIds.has(listing.id));
+  }
+  toggleFavoritesFilter(): void {
+    if (!this.user) {
+      void this.router.navigate(["/login"], {
+        queryParams: { returnUrl: "/listings" },
+      });
+      return;
+    }
+    this.showFavorites.update((show) => !show);
+    this.currentPage.set(1);
+  }
+  get pagedListings(): FoodListing[] {
+    const start = (this.currentPage() - 1) * this.pageSize;
+    return this.filteredListings.slice(start, start + this.pageSize);
+  }
+  get pageCount(): number {
+    return Math.max(1, Math.ceil(this.filteredListings.length / this.pageSize));
+  }
+  changePage(page: number): void {
+    this.currentPage.set(Math.min(this.pageCount, Math.max(1, page)));
   }
   canManage(): boolean {
     return this.user?.role === "merchant" || this.user?.role === "admin";

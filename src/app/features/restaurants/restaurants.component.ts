@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { Restaurant } from "../../core/models/foodloop.models";
+import { Restaurant } from "../../core/models";
 import { RestaurantService } from "../../core/services/restaurant.service";
 
 @Component({
@@ -7,11 +7,13 @@ import { RestaurantService } from "../../core/services/restaurant.service";
   templateUrl: "./restaurants.component.html",
 })
 export class RestaurantsComponent implements OnInit {
+  readonly pageSize = 9;
   restaurants: Restaurant[] = [];
   loading = true;
   error = "";
   query = "";
   city = "";
+  currentPage = 1;
 
   constructor(private restaurantService: RestaurantService) {}
 
@@ -45,6 +47,26 @@ export class RestaurantsComponent implements OnInit {
           .includes(term);
       return matchesTerm && (!this.city || restaurant.city === this.city);
     });
+  }
+
+  get pagedRestaurants(): Restaurant[] {
+    const start = (this.currentPage - 1) * this.pageSize;
+    return this.filteredRestaurants.slice(start, start + this.pageSize);
+  }
+
+  get pageCount(): number {
+    return Math.max(
+      1,
+      Math.ceil(this.filteredRestaurants.length / this.pageSize),
+    );
+  }
+
+  changePage(page: number): void {
+    this.currentPage = Math.min(this.pageCount, Math.max(1, page));
+  }
+
+  resetPage(): void {
+    this.currentPage = 1;
   }
 
   trackById(_index: number, restaurant: Restaurant): string {

@@ -1,10 +1,5 @@
 import { Injectable } from "@angular/core";
-import {
-  FoodListing,
-  Reservation,
-  Restaurant,
-  User,
-} from "../models/foodloop.models";
+import { FoodListing, Reservation, Restaurant, User } from "../models";
 import { ImpactBreakdown, ImpactDashboardData } from "../models/impact.models";
 
 export type ImpactMetrics = Omit<ImpactDashboardData, "insights">;
